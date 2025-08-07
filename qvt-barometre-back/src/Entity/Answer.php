@@ -1,63 +1,63 @@
 <?php
-
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
 use App\Repository\AnswerRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: AnswerRepository::class)]
+#[ORM\Table(name: 'answer')]
+#[ApiResource]
 class Answer
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
-    #[ORM\Column]
+    #[ORM\Column(type: 'integer')]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $question = null;
+    #[ORM\ManyToOne(targetEntity: Question::class, inversedBy: 'answers')]
+    #[ORM\JoinColumn(nullable: false)]
+    private Question $question;
 
-    #[ORM\Column(length: 255)]
-    private ?string $userAnswer = null;
+    #[ORM\ManyToOne(targetEntity: User::class)]
+    #[ORM\JoinColumn(nullable: false)]
+    private User $user;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(type: 'text', nullable: true)]
     private ?string $value = null;
 
-    #[ORM\Column]
-    private ?\DateTimeImmutable $answeredAt = null;
+    #[ORM\Column(type: 'datetime_immutable')]
+    private \DateTimeImmutable $answeredAt;
+
+    public function __construct()
+    {
+        $this->answeredAt = new \DateTimeImmutable();
+    }
 
     public function getId(): ?int
     {
         return $this->id;
     }
 
-    public function setId(int $id): static
-    {
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getQuestion(): ?string
+    public function getQuestion(): Question
     {
         return $this->question;
     }
 
-    public function setQuestion(string $question): static
+    public function setQuestion(Question $question): self
     {
         $this->question = $question;
-
         return $this;
     }
 
-    public function getUserAnswer(): ?string
+    public function getUser(): User
     {
-        return $this->userAnswer;
+        return $this->user;
     }
 
-    public function setUserAnswer(string $userAnswer): static
+    public function setUser(User $user): self
     {
-        $this->userAnswer = $userAnswer;
-
+        $this->user = $user;
         return $this;
     }
 
@@ -66,22 +66,14 @@ class Answer
         return $this->value;
     }
 
-    public function setValue(string $value): static
+    public function setValue(?string $value): self
     {
         $this->value = $value;
-
         return $this;
     }
 
-    public function getAnsweredAt(): ?\DateTimeImmutable
+    public function getAnsweredAt(): \DateTimeImmutable
     {
         return $this->answeredAt;
-    }
-
-    public function setAnsweredAt(\DateTimeImmutable $answeredAt): static
-    {
-        $this->answeredAt = $answeredAt;
-
-        return $this;
     }
 }

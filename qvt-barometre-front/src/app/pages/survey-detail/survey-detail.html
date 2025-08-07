@@ -1,0 +1,27 @@
+<h2>Détail du sondage</h2>
+
+<ng-container *ngIf="survey; else loading">
+  <p><strong>Titre :</strong> {{ survey.title }}</p>
+  <p><strong>Description :</strong> {{ survey.description }}</p>
+
+  <button (click)="editMode = true">✏️ Éditer</button>
+
+  <form *ngIf="editMode" [formGroup]="form" (ngSubmit)="save()">
+    <label>
+      Titre
+      <input formControlName="title">
+    </label>
+
+    <label>
+      Description
+      <textarea formControlName="description"></textarea>
+    </label>
+
+    <button type="submit" [disabled]="form.invalid">✅ Sauvegarder</button>
+    <button type="button" (click)="editMode = false">✖️ Annuler</button>
+  </form>
+</ng-container>
+
+<ng-template #loading>
+  <p>Chargement…</p>
+</ng-template>

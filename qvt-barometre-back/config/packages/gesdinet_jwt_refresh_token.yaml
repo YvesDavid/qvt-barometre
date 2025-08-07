@@ -1,0 +1,5 @@
+gesdinet_jwt_refresh_token:
+    ttl: 2592000          # durée de vie du refresh token (30 jours)
+    user_provider: app_user_provider
+    firewall: api         # nom de votre firewall JWT
+    token_parameter_name: refresh_token
